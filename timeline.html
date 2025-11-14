@@ -1,0 +1,141 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hashshashin – Timeline & Legends</title>
+    <style>
+        body {font-family: Arial, sans-serif;
+            background-color: #e8f0ff;
+            margin: 0;}
+        header {
+            background-color: #1b3b73;
+            color: white;
+            padding: 15px;}
+        nav a {
+            color: #dde9ff;
+            margin-right: 10px;
+            text-decoration: none;}
+        nav a:hover {text-decoration: underline;}
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;}
+        h1 {margin-top: 0;}
+        .image-box {
+            text-align: center;
+            margin: 15px 0;}
+        .image-box img {
+            max-width: 100%;
+            border-radius: 6px;}
+        #timeline-box {
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #999;
+            background-color: #f5f7ff; }
+        .buttons {
+            margin: 15px 0; }
+        .buttons button {
+            margin-right: 8px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #1b3b73;
+            color: white;
+            cursor: pointer;}
+        .buttons button:hover {
+            background-color: #264f96;}
+        #legend-box {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #999;
+            background-color: #fff7cc;
+            min-height: 40px;
+            font-size: 18px;}
+        #background-select {
+            margin-top: 5px;
+            padding: 4px 8px;
+            border-radius: 4px;}
+    </style>
+</head>
+<body>
+<header>
+    <h1>Hashshashin – Timeline & Legends</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="timeline.html">Timeline & Legends</a>
+    </nav>
+</header>
+    <section>
+    <h2>Short Timeline</h2>
+    <div id="timeline-box">
+            <ul>
+            <li>1090: Hasan-i Sabbah took the fortress of Alamut in Persian mountain.</li>
+            <li>12th century: The Hashshashin carry out many targeted killings of leaders ,peoples and religous leaders.</li>
+            <li>They built a network of strongholds in Persia and Syria.</li>
+            <li>movers from one place to another hear about them and fear their secret attacks.</li>
+            <li>Mid-13th century: Mongol invasions destroy many of their castles and power.</li>
+            </ul>
+        </div>
+    </section>
+    <div class="image-box">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Assassination_of_Nizam_al-Mulk.jpg" alt="Castle walls in the mountains">
+    </div>
+    <section>
+        <h2>Stories and Myths</h2>
+        <p>Many stories about the Hashshashin were written by their enemies. Some tales are true, but others are exaggerated or completely made up. Still, the stories helped build their dark and mysterious image. </p>
+        <div class="buttons">
+        <button onclick="highlightTimeline()">Highlight Timeline</button>
+        <button onclick="showNextLegend()">Show Next Legend Story</button>
+        <button onclick="applyBackground()">Apply Page Background</button>
+        </div>
+        <label for="background-select">Choose a page mood and press teh apply page background button:</label>
+        <select id="background-select">
+            <option value="calm">Calm blue</option>
+            <option value="night">Dark night</option>
+            <option value="danger">Danger red</option>
+        </select>
+        <div id="legend-box">
+            Click "Show Next Legend Story" to see a short story.   </div>
+    </section>
+<script>
+    const legends = [
+        "Some writers said the Hashshashins could appear in a guarded tent and leave a dagger as a warning.",
+        "Enemies SAID THAT they used secret gardens and promises of paradise to control followers, but this is  not actually known.",
+        "European travelers brought back wild stories, which helped turn their name into the word 'assassin'.",
+        "Many murders in the region were blamed on them, even if they were not involved."];
+    let legend = 0;
+    function highlightTimeline() {
+        const box = document.getElementById("timeline-box");
+        if (box.style.backgroundColor === "yellow") {
+            box.style.backgroundColor = "#f5f7ff";
+            box.style.borderColor = "#999";
+        } else {
+            box.style.backgroundColor = "yellow";
+            box.style.borderColor = "orange";
+        }
+    }
+    function showNextLegend() {
+        const box = document.getElementById("legend-box");
+        box.textContent = legends[legend];
+        legend = legend + 1;
+        if (legend >= legends.length) {
+            legend = 0;
+        }
+    }
+    function applyBackground() {
+        const select = document.getElementById("background-select");
+        const choice = select.value;
+        if (choice === "calm") {
+            document.body.style.backgroundColor = "#e8f0ff";
+        } else if (choice === "night") {
+            document.body.style.backgroundColor = "#1b1b2f";
+        } else if (choice === "danger") {
+            document.body.style.backgroundColor = "#4a0000";
+        }
+    }
+</script>
+</body>
+</html>

@@ -93,9 +93,9 @@
         </div>
         <label for="background-select">Choose a page mood and press teh apply page background button:</label>
         <select id="background-select">
-            <option value="calm">Calm blue</option>
-            <option value="night">Dark night</option>
-            <option value="danger">Danger red</option>
+            <option value="blue">Calm blue</option>
+            <option value="black">Dark night</option>
+            <option value="red">Danger red</option>
         </select>
         <div id="legend-box">
             Click "Show Next Legend Story" to see a short story.   </div>
@@ -128,14 +128,14 @@
     function applyBackground() {
         const select = document.getElementById("background-select");
         const choice = select.value;
-        if (choice === "calm") {
+        if (choice === "blue") {
             document.body.style.backgroundColor = "#e8f0ff";
-        } else if (choice === "night") {
+        } else if (choice === "black") {
             document.body.style.backgroundColor = "#1b1b2f";
-        } else if (choice === "danger") {
+        } else if (choice === "red") {
             document.body.style.backgroundColor = "#4a0000";
         }
-    }
+    }// this is my contribution to the brotherhood. Nothing is true everything is permitted
 </script>
 </body>
 </html>
